@@ -1,0 +1,20 @@
+1 Download ISO From Debian 5.0 DEC Alpha https://cdimage.debian.org/mirror/cdimage/archive/5.0.10/alpha/iso-cd/ Then Select [ISO]	debian-5010-alpha-netinst.iso
+2 Then Flash ISO
+3 Setup Debian 5.0 DEC Alpha
+4 When On Tasksel Select Desktop Environment Dont Select Desktop Environment Just Minimal
+5 login as root nano /etc/apt/sources.list
+  Then remove Line commented out by installler because it failed to verify then Replace with Archive Entries
+
+  deb http://archive.debian.org/debian/ lenny main contrib non-free
+  deb-src http://archive.debian.org/debian/ lenny main contrib non-free
+
+  deb http://archive.debian.org/debian-security/ lenny/updates main contrib non-free
+  deb-src http://archive.debian.org/debian-security/ lenny/updates main contrib non-free
+
+  Ctrl x y enter then apt-get update
+
+6 Run nano /etc/sudoers then add yourusername  ALL=(ALL) ALL under root  ALL=(ALL) ALL
+  Ctrl x y enter then exit root terminal then open normal terminal then run sudo apt-get update && sudo apt-get upgrade
+7 Run sudo nano /etc/debian_version then change 5.0.10 To 7
+8 Run sudo nano /etc/issue Then change Debian GNU/Linux 5.0 \n \l to Linux Mint 7 Gloria \n \l Then Run sudo nano /etc/issue.net Then change Debian GNU/Linux 5.0 to Linux Mint 7 Gloria
+9 Run sudo rm /etc/motd then sudo nano /boot/grub/menu.lst then Change Every title from End default options from Debian GNU/Linux To Linux Mint No update-grub GRUB Legacy often updates directly without needing update-grub
